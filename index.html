@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090607">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Una carta de amor escrita en la oscuridad, para Sophi. Un pequeño universo hecho para ella.">
+  <meta property="og:title" content="Para Sophi — Una carta de amor">
+  <meta property="og:description" content="Mi niña, hay cosas que las palabras difícilmente pueden explicar, pero hoy quiero intentarlo.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/rose-cover.webp">
+  <title>Para Sophi</title>
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cormorant-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/rose-cover.webp" as="image">
+  <link rel="preload" href="assets/paper.jpg" as="image">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <noscript>
+    <style>
+      body.is-locked { overflow: auto !important; }
+      .cover, .chapter-nav, .sound-toggle, .cursor-glow, .scroll-progress { display: none !important; }
+      main { opacity: 1 !important; visibility: visible !important; }
+      .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+      .typewriter { opacity: 1 !important; }
+    </style>
+  </noscript>
+</head>
+<body class="is-locked">
+
+  <a class="skip-link" href="#inicio">Ir directo a la carta</a>
+
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmosphere__glow atmosphere__glow--one"></div>
+    <div class="atmosphere__glow atmosphere__glow--two"></div>
+    <div class="atmosphere__glow atmosphere__glow--three"></div>
+    <div class="atmosphere__veil"></div>
+    <div class="atmosphere__grain"></div>
+    <div class="atmosphere__vignette"></div>
+  </div>
+
+  <canvas class="petal-canvas" id="petal-canvas" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Activar música ambiental">
+    <span class="sound-toggle__disc" aria-hidden="true">
+      <svg class="sound-toggle__icon" viewBox="0 0 24 24" fill="none">
+        <path d="M5 9v6h3l4 3V6L8 9H5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+        <path class="sound-toggle__off" d="m16 9 5 6m0-6-5 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <path class="sound-toggle__on" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="sound-toggle__label">Música</span>
+  </button>
+
+  <nav class="chapter-nav" id="chapter-nav" aria-label="Capítulos de la carta">
+    <a class="chapter-nav__item" href="#inicio" data-target="inicio" aria-label="La carta">
+      <span class="chapter-nav__num" aria-hidden="true">✦</span>
+      <span class="chapter-nav__label">La carta</span>
+    </a>
+    <a class="chapter-nav__item" href="#capitulo-1" data-target="capitulo-1" aria-label="Capítulo I: La ternura">
+      <span class="chapter-nav__num" aria-hidden="true">I</span>
+      <span class="chapter-nav__label">La ternura</span>
+    </a>
+    <a class="chapter-nav__item" href="#capitulo-2" data-target="capitulo-2" aria-label="Capítulo II: La mirada">
+      <span class="chapter-nav__num" aria-hidden="true">II</span>
+      <span class="chapter-nav__label">La mirada</span>
+    </a>
+    <a class="chapter-nav__item" href="#capitulo-3" data-target="capitulo-3" aria-label="Capítulo III: El amor">
+      <span class="chapter-nav__num" aria-hidden="true">III</span>
+      <span class="chapter-nav__label">El amor</span>
+    </a>
+    <a class="chapter-nav__item" href="#capitulo-4" data-target="capitulo-4" aria-label="Capítulo IV: Tu valor">
+      <span class="chapter-nav__num" aria-hidden="true">IV</span>
+      <span class="chapter-nav__label">Tu valor</span>
+    </a>
+    <a class="chapter-nav__item" href="#promesa" data-target="promesa" aria-label="Capítulo V: Mi promesa">
+      <span class="chapter-nav__num" aria-hidden="true">V</span>
+      <span class="chapter-nav__label">Mi promesa</span>
+    </a>
+    <a class="chapter-nav__item" href="#cierre" data-target="cierre" aria-label="El final de la carta">
+      <span class="chapter-nav__num" aria-hidden="true">∞</span>
+      <span class="chapter-nav__label">Para ti</span>
+    </a>
+  </nav>
+
+  <!-- ======================================================================
+       PORTADA
+       ====================================================================== -->
+  <section class="cover" id="portada" aria-labelledby="cover-title">
+    <div class="cover__panel cover__panel--left" aria-hidden="true"></div>
+    <div class="cover__panel cover__panel--right" aria-hidden="true"></div>
+    <div class="cover__seam" aria-hidden="true"></div>
+
+    <div class="cover__frame" aria-hidden="true">
+      <img class="cover__corner cover__corner--tl" src="assets/corner.svg" alt="">
+      <img class="cover__corner cover__corner--tr" src="assets/corner.svg" alt="">
+      <img class="cover__corner cover__corner--bl" src="assets/corner.svg" alt="">
+      <img class="cover__corner cover__corner--br" src="assets/corner.svg" alt="">
+    </div>
+
+    <div class="cover__content">
+      <p class="cover__eyebrow">Una carta de amor</p>
+
+      <h1 class="cover__title" id="cover-title">
+        <span>Para</span>
+        <strong>Sophi</strong>
+      </h1>
+
+      <img class="cover__divider" src="assets/divider.svg" alt="" aria-hidden="true">
+
+      <div class="cover__rose-stage" aria-hidden="true">
+        <span class="cover__halo"></span>
+        <span class="cover__ring cover__ring--one"></span>
+        <span class="cover__ring cover__ring--two"></span>
+        <img class="cover__rose" src="assets/rose-cover.webp" width="1080" height="1440" alt="">
+        <span class="cover__petal cover__petal--one"></span>
+        <span class="cover__petal cover__petal--two"></span>
+        <span class="cover__petal cover__petal--three"></span>
+      </div>
+
+      <p class="cover__subtitle">Mi niña</p>
+
+      <button class="open-button" id="open-letter" type="button">
+        <span class="open-button__line" aria-hidden="true"></span>
+        <span class="open-button__text">Abrir mi corazón</span>
+        <span class="open-button__line" aria-hidden="true"></span>
+      </button>
+
+      <p class="cover__whisper">solo para ti</p>
+    </div>
+
+    <p class="cover__margin-note" aria-hidden="true">Mi niña bonita</p>
+  </section>
+
+  <!-- ======================================================================
+       LA CARTA
+       ====================================================================== -->
+  <main id="carta">
+
+    <!-- Introducción -->
+    <section class="intro" id="inicio" aria-labelledby="intro-title">
+      <div class="section-inner">
+        <header class="letter-heading reveal">
+          <p class="eyebrow">Una carta para ti</p>
+          <p class="eyebrow eyebrow--soft">Escrita con todo mi amor</p>
+          <img class="letter-heading__ornament" src="assets/divider.svg" alt="" aria-hidden="true">
+        </header>
+
+        <article class="paper paper--intro reveal">
+          <div class="paper__corners" aria-hidden="true">
+            <span class="paper__corner paper__corner--tl"></span>
+            <span class="paper__corner paper__corner--tr"></span>
+            <span class="paper__corner paper__corner--bl"></span>
+            <span class="paper__corner paper__corner--br"></span>
+          </div>
+
+          <p class="paper__meta">Para mi niña <span aria-hidden="true">·</span>
+
+          <h2 class="paper__title" id="intro-title">Para la persona que amo, incluso en los días en que ella olvida lo maravillosa que es.</h2>
+
+
+<div class="prose">
+  <p class="has-dropcap">Si pudiera entrar en cada rincón de tu corazón donde habita la tristeza, no llegaría con promesas imposibles ni con palabras vacías.</p>
+
+  <p>Llegaría con toda la ternura que tengo para ofrecerte.</p>
+
+  <p>Te daría cada pedacito de mi corazón para intentar aliviar hasta el más pequeño dolor que habite en el tuyo.</p>
+
+  <p>Quisiera recoger con mis manos cada lágrima que alguna vez cayó de tus ojos, no para borrar tu historia, sino para recordarte que no tienes que atravesar cada página difícil en soledad.</p>
+
+  <p>Si pudiera, pondría flores en aquellos lugares de ti donde alguna vez solo crecieron espinas.</p>
+
+  <p>Dejaría pequeñas cartas entre tus pensamientos para que, cuando la tristeza intentara convencerte de que no vales suficiente, encontraras palabras que te recordaran lo maravillosa que eres.</p>
+
+  <p>No tengo poderes para cambiar lo que has vivido mi niña. Tampoco puedo prometerte que nunca volverás a sufrir.</p>
+
+  <p>Pero puedo ofrecerte mis oídos para escucharte, mis brazos para aliviar tu dolor y mi corazón para compartir contigo los días buenos y los difíciles.</p>
+
+  <p>No quiero que escondas tus heridas para que pueda amarte.</p>
+
+  <p class="paper__declaration">Quiero que sepas que mereces ternura incluso cuando te sientes rota.</p>
+</div>
+
+
+          <footer class="paper__footer">
+            <span class="paper__rule" aria-hidden="true"></span>
+            <img class="paper__seal" src="assets/seal.svg" width="140" height="140" alt="" aria-hidden="true">
+            <p class="paper__signature">Con todo mi amor.</p>
+          </footer>
+        </article>
+
+        <a class="scroll-cue reveal" href="#capitulo-1">
+          <span>Te amo</span>
+          <svg viewBox="0 0 18 32" fill="none" aria-hidden="true">
+            <path d="M9 1v28M2 22l7 8 7-8" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Capítulo I -->
+    <section class="chapter chapter--one" id="capitulo-1" aria-labelledby="title-1">
+      <div class="section-inner split split--plate-left">
+        <figure class="plate reveal">
+          <div class="plate__frame">
+            <img src="assets/rose-engraving.webp" width="766" height="1100" alt="Grabado antiguo de una rosa oscura" loading="lazy">
+            <span class="plate__sheen" aria-hidden="true"></span>
+          </div>
+          <figcaption>te amo</figcaption>
+        </figure>
+
+
+<div class="chapter__content">
+  <p class="chapter-mark reveal">
+    <span>Capítulo I</span>
+    <span class="chapter-mark__line" aria-hidden="true"></span>
+    <span>tu sonrisa</span>
+  </p>
+
+  <h2 class="chapter-title reveal" id="title-1">La sonrisa que desafía <em>a la noche.</em></h2>
+
+  <div class="prose reveal">
+    <p>Entre tantas cosas hermosas que esconde este mundo, ninguna ha conseguido cautivarme como tu sonrisa.</p>
+
+    <p>Hay algo en ella que no consigo explicar, algo que detiene mis pensamientos y hace que, por unos segundos, todo lo demás deje de importar.</p>
+
+    <p>Me gusta mirarte, Me gusta esa manera en la que tus labios dibujan una sonrisa y sin siquiera intentarlo, consigues hacer que mi día sea mucho más bonito.</p>
+
+    <p>Si pudiera guardar un instante para la eternidad, elegiría uno en el que estuvieras sonriendo. Lo encerraría en un pequeño rincón de mi memoria para visitarlo cada vez que la vida se volviera demasiado gris.</p>
+
+    <p>Y si alguna vez el espejo te devuelve una imagen que no te gusta, quisiera recordarte que hay una sonrisa tuya que se ha convertido en una de mis cosas favoritas de este universo.</p>
+
+    <p>No sabes cuántas veces una pequeña sonrisa tuya ha significado tanto para mí.</p>
+
+    <p>Si las estrellas pudieran sentir envidia, probablemente sería de tus ojos cuando sonríes.</p>
+  </div>
+
+  <p class="closing-line reveal">Porque mi niña, hay sonrisas bonitas y después está <em>esa tuya que consigue enamorarme una y otra vez.</em></p>
+</div>
+</div>
+
+    </section>
+
+    <!-- Capítulo II -->
+    <section class="chapter chapter--two" id="capitulo-2" aria-labelledby="title-2">
+      <div class="section-inner split split--portrait-right">
+        <div class="chapter__content">
+          <p class="chapter-mark reveal">
+            <span>Capítulo II</span>
+            <span class="chapter-mark__line" aria-hidden="true"></span>
+            <span>La mirada</span>
+          </p>
+
+          <h2 class="chapter-title reveal" id="title-2">Hay tanta belleza en ti que quisiera <em>prestarte mis ojos.</em></h2>
+
+          <div class="prose reveal">
+            <p class="prose__lead">Me enamora tu existencia amor.</p>
+            <p>Me encanta esa manera que tienes de hacerme sentir tantas cosas con una simple mirada. Me encanta tu sonrisa, esa que tantas veces quisiera provocar solamente para tener un motivo más para admirarte.</p>
+            <p>Pero quiero que sepas que no eres hermosa solamente cuando sonríes.</p>
+            <p>También eres importante cuando lloras, cuando estás confundida, cuando no sabes qué hacer y cuando sientes que no tienes nada bueno para ofrecer.</p>
+            <p class="prose__accent">No eres reemplazable.</p>
+            <p>No eres una persona que pueda resumirse en sus errores, sus inseguridades o sus días difíciles.</p>
+          </div>
+
+          <p class="typewriter typewriter--light reveal" data-typewriter="Eres Shophi. Y eso, para mí, tiene un valor inmenso.">Te amo.</p>
+        </div>
+
+        <figure class="portrait reveal">
+          <div class="portrait__halo" aria-hidden="true"></div>
+          <div class="portrait__arch">
+            <img src="assets/rose-close.webp" width="1080" height="1440" alt="Rosa roja oscura en plena floración" loading="lazy">
+            <span class="portrait__glass" aria-hidden="true"></span>
+          </div>
+          <figcaption></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Capítulo III -->
+    <section class="chapter chapter--three" id="capitulo-3" aria-labelledby="title-3">
+      <div class="section-inner section-inner--center">
+        <p class="chapter-mark chapter-mark--center reveal">
+          <span>Capítulo III</span>
+          <span class="chapter-mark__line" aria-hidden="true"></span>
+          <span>El amor</span>
+        </p>
+
+        <h2 class="chapter-title chapter-title--center reveal" id="title-3">No sé definir el amor<em>... pero sé que te amo.</em></h2>
+
+        <article class="paper paper--letter reveal">
+          <div class="paper__corners" aria-hidden="true">
+            <span class="paper__corner paper__corner--tl"></span>
+            <span class="paper__corner paper__corner--tr"></span>
+            <span class="paper__corner paper__corner--bl"></span>
+            <span class="paper__corner paper__corner--br"></span>
+          </div>
+
+          <p class="paper__meta"><span aria-hidden="true">·</span> </p>
+
+
+<div class="prose prose--letter">
+  <p class="has-dropcap">No sé qué clase de hechizo llevas en el alma, que incluso en medio de mis noches más oscuras tu nombre consigue encender una estrella.</p>
+
+  <p>Te he visto sonreír y he deseado detener el tiempo, pero también quisiera abrazar tus silencios, acariciar tus tristezas y quedarme cuando el mundo pese demasiado.</p>
+
+  <p>Porque mi niña, no necesito que seas primavera todos los días, también puedo encontrar belleza en tus inviernos.</p>
+
+  <p>No eres menos hermosa cuando lloras, ni menos valiosa cuando te sientes perdida. No eres menos digna de amor cuando tus pensamientos te hacen la guerra.</p>
+
+  <p>Si pudieras contemplarte desde mis ojos, entenderías por qué tu existencia se ha convertido en uno de mis lugares favoritos.</p>
+
+  <p>Y si la noche volviera a cubrirte, quisiera ser esa pequeña luz que te recuerde que todavía hay amaneceres esperándote.</p>
+
+  <p>No quiero salvarte de ser humana, quiero amarte mientras descubres lo maravillosa que siempre has sido.</p>
+
+  <p><strong>Porque hasta tus días más grises merecen flores.</strong></p>
+</div>
+
+
+          <p class="typewriter typewriter--ink reveal" data-typewriter="Y al fin y al cabo te elijo porque eres tú.">Y al fin y al cabo te elijo porque eres tú.</p>
+
+          <footer class="paper__footer paper__footer--right">
+            <p class="paper__signature">Te elijo. Una y otra vez.</p>
+            <img class="paper__seal" src="assets/seal.svg" width="140" height="140" alt="" aria-hidden="true">
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- Capítulo IV -->
+    <section class="chapter chapter--four" id="capitulo-4" aria-labelledby="title-4">
+      <div class="chapter-four__veil" aria-hidden="true"></div>
+      <div class="chapter-four__light" aria-hidden="true"></div>
+
+      <div class="section-inner split split--candle-left">
+        <figure class="candle reveal">
+          <div class="candle__glow" aria-hidden="true"></div>
+          <div class="candle__arch">
+            <img src="assets/rose-bud-cut.webp" width="1000" height="1500" alt="Un capullo de rosa iluminado en la penumbra" loading="lazy">
+            <span class="candle__glass" aria-hidden="true"></span>
+          </div>
+          <figcaption></figcaption>
+        </figure>
+
+        <div class="chapter__content">
+          <p class="chapter-mark chapter-mark--light reveal">
+            <span>Capítulo IV</span>
+            <span class="chapter-mark__line" aria-hidden="true"></span>
+            <span>Tu valor</span>
+          </p>
+
+          
+<h2 class="chapter-title chapter-title--light reveal" id="title-4">Si alguna vez te olvidas <em>de ti</em></h2>
+
+<div class="prose prose--light reveal">
+  <p>Cuando tus ojos no encuentren belleza en el espejo, cuando tu mente te susurre cosas crueles, cuando sientas que no eres suficiente y el silencio parezca más cómodo que el mundo...</p>
+
+  <p>Quisiera que recordaras algo:</p>
+
+  <p>Hay alguien que contempla tu existencia con una ternura que no cabe en estas palabras.</p>
+
+  <p>Alguien que no cuenta tus errores, que no mide tu valor por tus logros, que no necesita verte sonreír para encontrar razones para abrazarte.</p>
+
+  <p>No tienes que ordenar tus tormentas para merecer un lugar donde descansar.</p>
+
+  <p>No tienes que esconder tus lágrimas para ser digna de cariño.</p>
+
+  <p>Y no tienes que convertirte en otra persona para que alguien encuentre maravillosa tu compañía.</p>
+
+  <p>Amor... mi niña, ojalá algún día puedas hablarte con la misma dulzura con la que yo lo hago.</p>
+
+  <p>Ojalá descubras que eres mucho más que todas esas cosas horribles que a veces piensas de ti.</p>
+
+  <p>Y mientras llega ese día, permíteme recordarte que importas, que mereces cuidado, que mereces ternura y que tu historia todavía tiene páginas por escribir.</p>
+</div>
+
+<p class="declaration reveal">No eres una sombra en este mundo.</p>
+
+<p class="closing-line closing-line--light reveal">Te amo mi niña bonita</p>
+</div>
+</div>
+
+    </section>
+
+    <!-- Capítulo V -->
+    <section class="chapter chapter--five" id="promesa" aria-labelledby="title-5">
+      <div class="section-inner section-inner--center">
+        <p class="chapter-mark chapter-mark--center reveal">
+          <span>Capítulo V</span>
+          <span class="chapter-mark__line" aria-hidden="true"></span>
+          <span>AMOR SIN MEDIDA</span>
+        </p>
+
+        <h2 class="chapter-title chapter-title--center reveal" id="title-5">Con todo lo que eres, <em>te amo.</em></h2>
+
+        <article class="paper paper--promise reveal">
+          <div class="paper__corners" aria-hidden="true">
+            <span class="paper__corner paper__corner--tl"></span>
+            <span class="paper__corner paper__corner--tr"></span>
+            <span class="paper__corner paper__corner--bl"></span>
+            <span class="paper__corner paper__corner--br"></span>
+          </div>
+
+          <p class="paper__meta">Mi obsesión más bonita</p>
+
+
+<div class="prose prose--letter">
+  <p class="has-dropcap">Dicen que existen amores que consumen, que llegan como tormentas y dejan el corazón lleno de cenizas.</p>
+
+  <p>Pero tú... tú llegaste como una rosa entre las ruinas, como una melodía en una habitación vacía, como algo que jamás supe que necesitaba.</p>
+
+  <p>Me adueñé de pequeños detalles tuyos: de tu mirada, de tu sonrisa, de esas pequeñas cosas que probablemente ni siquiera sabes que me enamoran.</p>
+
+  <p>Y ahora encuentro tu nombre escondido entre mis pensamientos, en mis canciones favoritas, en mis deseos más sinceros y en los futuros que a veces imagino.</p>
+
+  <p>No quiero poseerte como si fueras mía, quiero caminar a tu lado mientras ambos seguimos siendo nosotros.</p>
+
+  <p>Quiero conquistarte incluso en los días cotidianos, volver a enamorarte con pequeños detalles, y que nunca tengas que preguntarte si todavía encuentro motivos para elegirte.</p>
+
+  <p>Porque los encuentro amor. En tu voz, en tu esencia, en tus imperfecciones y en tu manera de existir.</p>
+
+  <p>Si el amor tuviera una forma, probablemente tendría tu nombre escrito en letras doradas sobre un fondo negro.</p>
+
+  <p class="prose__accent prose__accent--ink">Y si tuviera un lugar, sería cada instante en el que puedo decirte: qué bonito es coincidir contigo.</p>
+</div>
+
+
+          <p class="typewriter typewriter--ink reveal" data-typewriter="Te amo mi niña. Muchísimo más de lo que estas palabras consiguen explicar.">Te amo mi niña. Muchísimo más de lo que estas palabras consiguen explicar.</p>
+
+          <footer class="paper__footer">
+            <span class="paper__rule" aria-hidden="true"></span>
+            <img class="paper__seal" src="assets/seal.svg" width="140" height="140" alt="" aria-hidden="true">
+            <p class="paper__signature">Para siempre, mi niña bonita.</p>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- Cierre -->
+    <section class="closing" id="cierre" aria-labelledby="closing-title">
+      <div class="closing__veil" aria-hidden="true"></div>
+
+      <div class="closing__inner">
+        <div class="closing__rose-wrap reveal">
+          <span class="closing__halo" aria-hidden="true"></span>
+          <span class="closing__ring" aria-hidden="true"></span>
+          <img class="closing__rose" src="assets/rose-close.webp" width="1080" height="1440" alt="Una rosa roja abriéndose en la oscuridad" loading="lazy">
+          <span class="closing__petal closing__petal--one" aria-hidden="true"></span>
+          <span class="closing__petal closing__petal--two" aria-hidden="true"></span>
+          <span class="closing__petal closing__petal--three" aria-hidden="true"></span>
+        </div>
+
+        <h2 class="closing__title reveal" id="closing-title">Para Sophi, <em>mi niña bonita.</em></h2>
+        <p class="closing__text reveal">Te daría cada pedacito de mi corazón para arreglar hasta el más mínimo dolor que este en el tuyo.</p>
+
+        <button class="gold-heart" id="gold-heart" type="button" aria-label="Un corazón dorado que late despacio por ti">
+          <span class="gold-heart__glow" aria-hidden="true"></span>
+          <svg class="gold-heart__svg" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 54C20 45 8 36 8 24.5 8 17 14 12 20.5 12c4.5 0 8.5 2.5 11.5 6.5C35 14.5 39 12 43.5 12 50 12 56 17 56 24.5 56 36 44 45 32 54Z" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/>
+            <path d="M32 48C22 40.5 13 33 13 24.8c0-5.6 4.4-9.3 9.2-9.3 4 0 7.3 2.6 9.8 6.2 2.5-3.6 5.8-6.2 9.8-6.2 4.8 0 9.2 3.7 9.2 9.3 0 8.2-9 15.7-19 23.2Z" fill="currentColor" opacity=".22"/>
+          </svg>
+        </button>
+
+        <button class="reread-button" id="reread" type="button">Volver a leer mi carta</button>
+
+        <p class="closing__whisper reveal">estas cartas siempre estarán aquíesperándote.</p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Escrita para Sophi, con todo mi amor.</p>
+      <p class="site-footer__small">Nunca olvides lo mucho que vales.</p>
+    </footer>
+
+  </main>
+
+  <script src="js/score.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
